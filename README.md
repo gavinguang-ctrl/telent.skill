@@ -1,4 +1,4 @@
-# telent.skill
+# tenet.skill
 
 > **video1(正放) + reverse(video2) → 在 SSIM 最高处拼接**
 >
@@ -8,7 +8,7 @@
 
 ```bash
 pip install opencv-python numpy
-python scripts/telent.py video1.mp4 video2.mp4
+python scripts/tenet.py video1.mp4 video2.mp4
 ```
 
 默认在 12~18 秒区间找 SSIM 最高的帧对,从那里拼接。video2 会被自动倒放。
@@ -22,7 +22,7 @@ python scripts/telent.py video1.mp4 video2.mp4
 ## 参数
 
 ```bash
-python scripts/telent.py video1.mp4 video2.mp4 \
+python scripts/tenet.py video1.mp4 video2.mp4 \
   --center 15 \
   --radius 3 \
   --output out.mp4
@@ -30,7 +30,7 @@ python scripts/telent.py video1.mp4 video2.mp4 \
 
 - `--center 15`:搜索中心(秒),默认 15
 - `--radius 3`:搜索半径(秒),默认 3 → 扫 12~18s 区间
-- `--output`:输出路径,默认 `<video1_stem>_telent.mp4`
+- `--output`:输出路径,默认 `<video1_stem>_tenet.mp4`
 
 ## 原理
 

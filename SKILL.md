@@ -1,9 +1,9 @@
 ---
-name: telent.skill
-description: "telent: 视频'正倒拼接'工具。输入两段视频,自动倒放 video2,在指定时间窗口(默认 15s 附近 ±3s)逐帧扫 SSIM,找到两段画面最接近的帧对,在切点无缝拼接成一个新视频——前半用 video1 正放,后半用 video2 倒放。典型场景:video1 前半质量好、video2 后半质量好,想拼出一个完整优质版本;或制作'先播再倒'循环效果。触发关键词:\"拼接视频\",\"正倒拼接\",\"倒放拼接\",\"SSIM 最佳切点\",\"telent\",\"两段视频合成一段\"。"
+name: tenet.skill
+description: "tenet: 视频'正倒拼接'工具。输入两段视频,自动倒放 video2,在指定时间窗口(默认 15s 附近 ±3s)逐帧扫 SSIM,找到两段画面最接近的帧对,在切点无缝拼接成一个新视频——前半用 video1 正放,后半用 video2 倒放。典型场景:video1 前半质量好、video2 后半质量好,想拼出一个完整优质版本;或制作'先播再倒'循环效果。触发关键词:\"拼接视频\",\"正倒拼接\",\"倒放拼接\",\"SSIM 最佳切点\",\"tenet\",\"两段视频合成一段\"。"
 ---
 
-# telent.skill
+# tenet.skill
 
 > video1(正放)+ reverse(video2)→ 在 SSIM 最高处拼接,输出一段完整视频,带音轨同步切换。
 
@@ -16,10 +16,10 @@ description: "telent: 视频'正倒拼接'工具。输入两段视频,自动倒�
 ## 核心命令
 
 ```bash
-python scripts/telent.py video1.mp4 video2.mp4
+python scripts/tenet.py video1.mp4 video2.mp4
 ```
 
-默认在 12~18 秒区间扫描 SSIM 最高帧对并拼接,输出 `<video1_stem>_telent.mp4`(带原音轨,音频随画面在切点切换)。
+默认在 12~18 秒区间扫描 SSIM 最高帧对并拼接,输出 `<video1_stem>_tenet.mp4`(带原音轨,音频随画面在切点切换)。
 
 ## 参数
 
@@ -27,7 +27,7 @@ python scripts/telent.py video1.mp4 video2.mp4
 |---|---|---|
 | `video1` | 必填 | 前半段视频,正放使用 |
 | `video2` | 必填 | 后半段视频,脚本会自动倒放 |
-| `--output PATH` | `<video1_stem>_telent.mp4` | 输出路径 |
+| `--output PATH` | `<video1_stem>_tenet.mp4` | 输出路径 |
 | `--center SEC` | `15.0` | 搜索区间中心秒数 |
 | `--radius SEC` | `3.0` | 搜索半径秒数(默认 12-18s 共 6 秒) |
 
@@ -78,4 +78,4 @@ FFmpeg 需在系统 PATH 可用(倒放 + 拼接重编码都依赖它)。
 
 ## GitHub
 
-https://github.com/gavinguang-ctrl/telent.skill
+https://github.com/gavinguang-ctrl/tenet.skill

@@ -1,4 +1,4 @@
-"""telent.skill - 倒放视频 2 后与视频 1 在最佳 SSIM 帧拼接。
+"""tenet.skill - 倒放视频 2 后与视频 1 在最佳 SSIM 帧拼接。
 
 工作流:
   1. 把 video2 用 ffmpeg reverse + areverse 倒放(作为后半段材料)
@@ -8,8 +8,8 @@
   4. 输出带原音轨的合成视频(音频也在同位置切换)
 
 用法:
-  python telent.py video1.mp4 video2.mp4
-  python telent.py video1.mp4 video2.mp4 --center 15 --radius 3 --output out.mp4
+  python tenet.py video1.mp4 video2.mp4
+  python tenet.py video1.mp4 video2.mp4 --center 15 --radius 3 --output out.mp4
 """
 
 import argparse
@@ -130,14 +130,14 @@ def probe_video(path: str):
     return fps, audio_rate
 
 
-def telent(video1: str, video2: str, output: str, center_sec: float, radius_sec: float):
+def tenet(video1: str, video2: str, output: str, center_sec: float, radius_sec: float):
     """主流程:倒放 video2 → 在 [center±radius] 找 SSIM 最佳 → 拼接。"""
     # Windows 中文路径: 全流程在 ASCII 临时目录里处理,最后搬回
     v1_non_ascii = any(ord(c) > 127 for c in video1)
     v2_non_ascii = any(ord(c) > 127 for c in video2)
     out_non_ascii = any(ord(c) > 127 for c in output)
 
-    tmp_dir = tempfile.mkdtemp(prefix="telent_")
+    tmp_dir = tempfile.mkdtemp(prefix="tenet_")
     try:
         work_v1 = video1
         work_v2 = video2
@@ -179,10 +179,10 @@ def telent(video1: str, video2: str, output: str, center_sec: float, radius_sec:
 def main():
     interactive = len(sys.argv) <= 1
     if len(sys.argv) > 1:
-        parser = argparse.ArgumentParser(description="telent: 前半 video1 + 倒放 video2 后半,按 SSIM 最高切点拼接")
+        parser = argparse.ArgumentParser(description="tenet: 前半 video1 + 倒放 video2 后半,按 SSIM 最高切点拼接")
         parser.add_argument("video1", help="前半段视频(保留正常方向)")
         parser.add_argument("video2", help="后半段视频(将被倒放)")
-        parser.add_argument("--output", default=None, help="输出路径(默认 <video1_stem>_telent.mp4)")
+        parser.add_argument("--output", default=None, help="输出路径(默认 <video1_stem>_tenet.mp4)")
         parser.add_argument("--center", type=float, default=15.0, help="搜索中心秒数 (默认 15.0)")
         parser.add_argument("--radius", type=float, default=3.0, help="搜索半径秒数 (默认 3.0,即 12~18s 区间)")
         args = parser.parse_args()
@@ -192,7 +192,7 @@ def main():
         center = args.center
         radius = args.radius
     else:
-        print("=== telent: 视频正倒拼接 ===\n")
+        print("=== tenet: 视频正倒拼接 ===\n")
         video1 = input("视频 1 (前半段,正放): ").strip().strip('"')
         video2 = input("视频 2 (后半段,将倒放): ").strip().strip('"')
         output = None
@@ -214,9 +214,9 @@ def main():
 
     if output is None:
         src = Path(video1)
-        output = str(src.parent / f"{src.stem}_telent.mp4")
+        output = str(src.parent / f"{src.stem}_tenet.mp4")
 
-    telent(video1, video2, output, center, radius)
+    tenet(video1, video2, output, center, radius)
     pause()
 
 
